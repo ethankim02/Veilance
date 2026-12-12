@@ -38,7 +38,7 @@ v1 은 폼 페이지 9개로 구성된 프로토콜 콘솔이었고, 글이 많�
 | **Explorer 패널** (`/explorer`, 모든 해시에서 모달로) | Contract / Transaction / Block 탭. agent 가 indexer 를 프록시하는 `GET /explorer/*` 로 실제 체인 데이터를 보여줌. `VITE_EXPLORER_URL_TEMPLATE` 설정 시 외부 explorer 링크 병행 |
 | **Presenter 오버레이** (`/demo`) | 다음에 클릭할 노드·간선을 하이라이트. 단계당 한 줄 |
 
-**v3 (같은 날 재개편)**: v2 도 여전히 복잡하다는 피드백으로, 역할 스위처·데모 버튼·presenter·설명문을 전부 제거하고 단일 화면(지도 + 상태 바 + 드로어 + explorer 모달)으로 재정의했다. 용어도 운영자 언어로 통일한다 (credential → Lot, attestation → Compliance proof, challenge → Request proof). 확정 스펙은 [web/UX_V3.md](web/UX_V3.md) 이며 이 문서의 §0~§4 화면 구성 표는 v1 기록으로만 남긴다.
+**v3 (같은 날 재개편)**: v2 도 여전히 복잡하다는 피드백으로, 역할 스위처·데모 버튼·presenter·설명문을 전부 제거하고 단일 화면(지도 + 상태 바 + 드로어 + explorer 모달)으로 재정의했다. 용어도 운영자 언어로 통일한다 (credential → Lot, attestation → Compliance proof, challenge → Request proof). 확정 스펙은 [web/UX_V3.md](../../web/UX_V3.md) 이며 이 문서의 §0~§4 화면 구성 표는 v1 기록으로만 남긴다.
 
 원칙: 기본 화면의 글자량은 v1 의 1/3 이하. 버튼은 동사, 카드는 명사. 설명은 "i" 아이콘이나 드로어의 접힌 섹션에만. v1 의 페이지들은 드로어에서 "advanced" 로만 도달하거나 삭제.
 
