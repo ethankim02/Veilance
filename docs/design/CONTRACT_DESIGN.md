@@ -257,10 +257,10 @@ OEM 화면 (landing Step 3) 매핑:
 | Compact compiler | **0.31.1** (`compact compile +0.31.1` 로 고정). 처음엔 0.34.0 으로 빌드했으나 §9.6 의 이유로 안정 세대로 이동 |
 | Compact language version | 0.23.0 (`pragma language_version >= 0.23`) |
 | `@midnight-ntwrk/compact-runtime` | 0.16.0 (ledger-v8 8.1.0, midnight-js 4.1.1, wallet-sdk-facade 4.1.0 과 같은 세대) |
-| 컨트랙트 | [contract/src/veilance.compact](contract/src/veilance.compact) |
-| witness | [contract/src/witnesses.ts](contract/src/witnesses.ts) |
-| 테스트 | [contract/test/demo.test.ts](contract/test/demo.test.ts) (27 tests, 전부 통과) |
-| 구현 노트 / 보안 감사 | [contract/NOTES.md](contract/NOTES.md) |
+| 컨트랙트 | [contract/src/veilance.compact](../../contract/src/veilance.compact) |
+| witness | [contract/src/witnesses.ts](../../contract/src/witnesses.ts) |
+| 테스트 | [contract/test/demo.test.ts](../../contract/test/demo.test.ts) (27 tests, 전부 통과) |
+| 구현 노트 / 보안 감사 | [contract/NOTES.md](../../contract/NOTES.md) |
 
 실행:
 
@@ -323,7 +323,7 @@ contract/
 |---|---|---|
 | ledger | `partyEncKeys: Map<Bytes<32>, Bytes<32>>`, `credentialInbox: Map<Uint<64>, Bytes<192>>`, `credentialInboxCount: Counter` 추가 | 컴파일 |
 | circuit | `registerEncKey(encPk)` 추가. `issueProvenance` / `transferProvenance` 가 `entry: Bytes<192>` 인자를 받아 tree insert 와 같은 tx 에서 inbox 에 기록 (`deliverSealedEntry`) | 테스트: 거부된 호출은 inbox 도 불변 |
-| 봉인 헬퍼 | [contract/src/sealed-entry.ts](contract/src/sealed-entry.ts): X25519(ephemeral) + HKDF-SHA256 (salt = ephPk‖recipientPk, info = `veilance:credential:v1`) + AES-256-GCM (AAD = ver‖suite). 평문 129byte, 컨테이너 192byte. `openCredential` 은 실패 시 throw 대신 null | 테스트: 수신자만 열림, 송신자 본인도 못 염 |
+| 봉인 헬퍼 | [contract/src/sealed-entry.ts](../../contract/src/sealed-entry.ts): X25519(ephemeral) + HKDF-SHA256 (salt = ephPk‖recipientPk, info = `veilance:credential:v1`) + AES-256-GCM (AAD = ver‖suite). 평문 129byte, 컨테이너 192byte. `openCredential` 은 실패 시 throw 대신 null | 테스트: 수신자만 열림, 송신자 본인도 못 염 |
 | 스캔 | `scanInbox(ledger, encSk, myPartyId, fromIndex)`: AEAD 성공 + `commitmentOf(ownerId=나, …)` == 내장 commitment + tree 에 존재, 3중 검사 | 테스트: 체인 데이터만으로 credential 복구, 로컬 유실 후 index 0 부터 재스캔 복구, tree 에 없는 정합 entry 는 폐기 |
 | 미검증 entry | 컨트랙트는 entry 를 검증하지 않음. 발행자가 쓰레기를 넣으면 commitment 는 들어가지만 아무도 소비 못 함 (가치 생성 없음) | 테스트: garbage entry |
 | 비용 | `issueProvenance` 9.6 MB, `transferProvenance` 19 MB — **변화 없음** (entry 는 해시·비교 없이 ledger 셀로 직행). `registerEncKey` 2.7 MB 신규 | 전체 ZK 빌드, 9 circuit |
@@ -381,7 +381,7 @@ Merkle path 검증이 비용을 지배한다. tree depth 를 줄이면 비용은
 | 항목 | 상태 |
 |---|---|
 | devnet compose | `~/.midnight-expert/devnet/devnet.yml` 생성 (node 0.22.5 / indexer 4.2.1 / proof-server 8.1.0, network `undeployed`) |
-| E2E 스크립트 | [contract/e2e/run.ts](contract/e2e/run.ts): health check → 지갑 4개 + DUST → 배포 → registerEncKey ×4 → 정책 4건 → 발행 → inbox 스캔 → 전달 → 스캔 → attest ×3 → 재사용 공격 실패 확인 → indexer 로 최종 ledger 검증 → circuit 별 시간 리포트 |
+| E2E 스크립트 | [contract/e2e/run.ts](../../contract/e2e/run.ts): health check → 지갑 4개 + DUST → 배포 → registerEncKey ×4 → 정책 4건 → 발행 → inbox 스캔 → 전달 → 스캔 → attest ×3 → 재사용 공격 실패 확인 → indexer 로 최종 ledger 검증 → circuit 별 시간 리포트 |
 | 네트워크 없이 검증됨 | tsc, 27 tests, dry-run (키 유도, 봉인 왕복, 프로바이더 구성, verifier key 무결성) |
 | **devnet 실행 결과 (2026-09-09)** | 전 과정 통과. 배포 tx `d3c193e9…3f81` (block 796), 컨트랙트 `8ba7edf8…e131`. 최종 ledger: tree leaf 2, nullifier 1, attestation 3, inbox 2, encKeys 4. 재사용 공격은 로컬 회로 실행 단계에서 `credential already consumed` assert 로 거부되어 tx 자체가 제출되지 않음 |
 
