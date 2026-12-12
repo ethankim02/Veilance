@@ -137,5 +137,6 @@ node --import ./contract/node_modules/tsx/dist/loader.mjs shared/graphScope.test
 - [E2E 안내](contract/e2e/README.md)
 - [컨트랙트 소스](contract/src/veilance.compact)
 - [기업별 그래프 범위 처리](shared/graphScope.ts)
+- 설계 문서: [제품 정의](docs/design/landing.md) · [데이터 모델](docs/design/ERD.md) · [컨트랙트 설계](docs/design/CONTRACT_DESIGN.md) · [기능명세서](docs/design/spec.md) · [코드베이스 맵](docs/design/CODEBASE_MAP.md)
 
 하위 문서에는 이전 설계에 대한 기록도 있습니다. 실행 명령과 의존성은 각 패키지의 `package.json` 및 소스 코드를 기준으로 확인하세요.

@@ -143,5 +143,6 @@ The public ledger contains commitments, nullifiers, policies, attestations, and 
 - [E2E guide](contract/e2e/README.md)
 - [Contract source](contract/src/veilance.compact)
 - [Company graph scoping](shared/graphScope.ts)
+- Design docs: [product](docs/design/landing.md) · [data model](docs/design/ERD.md) · [contract design](docs/design/CONTRACT_DESIGN.md) · [functional spec](docs/design/spec.md) · [codebase map](docs/design/CODEBASE_MAP.md)
 
 Component documents also contain historical designs. Use each package's `package.json` and source code as the reference for commands and dependencies.
