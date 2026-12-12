@@ -8,3 +8,6 @@
 # These must never be committed regardless of where they're dropped.
 *.tgz
 *.tar.gz
+
+# Test-runner cache (vitest writes results here on every run)
+.vite/

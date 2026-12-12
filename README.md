@@ -43,7 +43,7 @@ This repository includes the web UI, the Party Agent, the contract, and a standa
 Use Node.js 22 and npm for the commands below. Mock mode runs without Docker, wallets, or a Compact compiler.
 
 ```bash
-git clone https://github.com/lejuho/Veilance.git
+git clone https://github.com/ethankim02/Veilance.git
 cd Veilance/web
 npm ci
 VITE_MOCK=1 npm run dev

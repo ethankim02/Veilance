@@ -37,7 +37,7 @@ shared/    기업별 그래프 범위 처리와 테스트
 Node.js 22와 npm을 기준으로 아래 명령을 실행합니다. 모의 모드는 Docker, 지갑, Compact 컴파일러 없이 사용할 수 있습니다.
 
 ```bash
-git clone https://github.com/lejuho/Veilance.git
+git clone https://github.com/ethankim02/Veilance.git
 cd Veilance/web
 npm ci
 VITE_MOCK=1 npm run dev
